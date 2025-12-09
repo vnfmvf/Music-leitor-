@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leito de Música</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .player {
+    background-color: rgba(0,0,0,0.6);
+    border-radius: 20px;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+  }
+  .player h2 {
+    margin: 0 0 10px;
+  }
+  .controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .controls button {
+    background-color: #e76f51;
+    border: none;
+    color: white;
+    font-size: 1.2em;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .progress-container {
+    background: rgba(255,255,255,0.2);
+    height: 8px;
+    border-radius: 4px;
+    margin: 20px 0;
+    cursor: pointer;
+  }
+  .progress {
+    background: #f4a261;
+    height: 100%;
+    width: 0%;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="player">
+  <h2>Minha Música</h2>
+  <p>Artista Exemplo</p>
+  
+  <div class="progress-container" id="progress-container">
+    <div class="progress" id="progress"></div>
+  </div>
+  
+  <div class="controls">
+    <button id="prev">&#9664;</button>
+    <button id="play">&#9654;</button>
+    <button id="next">&#9654;&#9654;</button>
+  </div>
+
+  <audio id="audio">
+    <source src="musica.mp3" type="audio/mp3">
+  </audio>
+</div>
+
+<script>
+  const audio = document.getElementById('audio');
+  const playBtn = document.getElementById('play');
+  const progress = document.getElementById('progress');
+  const progressContainer = document.getElementById('progress-container');
+
+  playBtn.addEventListener('click', () => {
+    if(audio.paused){
+      audio.play();
+      playBtn.textContent = '⏸';
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶';
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    const progressPercent = (audio.currentTime / audio.duration) * 100;
+    progress.style.width = `${progressPercent}%`;
+  });
+
+  progressContainer.addEventListener('click', (e) => {
+    const width = progressContainer.clientWidth;
+    const clickX = e.offsetX;
+    const duration = audio.duration;
+    audio.currentTime = (clickX / width) * duration;
+  });
+</script>
+
+</body>
+</html>
